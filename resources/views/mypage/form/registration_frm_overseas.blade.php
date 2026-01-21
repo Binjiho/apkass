@@ -1,0 +1,303 @@
+<fieldset>
+    <legend class="hide">Online Registration</legend>
+
+    <ul class="write-wrap mt-20">
+        <li>
+            <div class="form-tit">Registration No.</div>
+            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
+        </li>
+    </ul>
+
+    <ul class="write-wrap mt-20">
+        <li>
+            <div class="form-tit text-center">
+                Personal Information
+            </div>
+        </li>
+        <li>
+            <div class="form-tit">User ID (Email)</div>
+            <div class="form-con">{{ $reg->user->uid ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Country</div>
+            <div class="form-con">{{ $country_list[$reg->user->country ?? '']['name'] ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Name</div>
+            <div class="form-con">{{ $reg->user->first_name ?? '' }} {{ $reg->user->last_name ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Affiliation</div>
+            <div class="form-con">{{ $reg->user->affi ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Cell Phone</div>
+            <div class="form-con">{{ $reg->user->mobile ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Special Dietary</div>
+            <div class="form-con">{{ $registrationConfig['special_diet'][$reg->special_diet ?? ''] ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit text-center">
+                Registration Category
+            </div>
+        </li>
+        <li>
+            <div class="form-tit">Registration Fee</div>
+            <div class="form-con">{{ $reg->getCategoryText() ?? '' }}</div>
+        </li>
+        @if($reg->category == 'A')
+            <li>
+                <div class="form-tit">Upload File</div>
+                <div class="form-con">
+                    <a href="{{ $reg->downloadUrl(1) }}" class="link">{{ $reg->filename1 ?? '' }}</a>
+                </div>
+            </li>
+        @endif
+        @if($reg->category == 'C' || $reg->category == 'D' || $reg->category == 'E' || $reg->category == 'F' || $reg->category == 'G')
+            <li>
+                <div class="form-tit">Upload File</div>
+                <div class="form-con">
+                    <a href="{{ $reg->downloadUrl(2) }}" class="link">{{ $reg->filename2 ?? '' }}</a>
+                </div>
+            </li>
+        @endif
+
+        @if($reg->category == 'H' || $reg->category == 'I')
+            <li>
+                <div class="form-tit">Upload File</div>
+                <div class="form-con">
+                    <a href="{{ $reg->downloadUrl(3) }}" class="link">{{ $reg->filename3 ?? '' }}</a>
+                </div>
+            </li>
+        @endif
+        <li>
+            <div class="form-tit text-center">
+                Optional Programs
+            </div>
+        </li>
+        <li>
+            <div class="form-tit">Golf Competition </div>
+            <div class="form-con">{{ $reg->getGolfYnText(true) ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Welcome Reception</div>
+            <div class="form-con">{{ $reg->getReceptionYnText(true) ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Gala Dinner</div>
+            <div class="form-con">{{ $reg->getDinnerYnText(true) ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit text-center">
+                Accompanying Person
+            </div>
+        </li>
+        <li>
+            <div class="form-tit">Registration of Accompanying Person</div>
+            <div class="form-con">{{ $reg->getRegistrationAccompanyText(true) ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Golf Competition </div>
+            <div class="form-con">{{ $reg->getGolfAccompanyText(true) ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Welcome Reception</div>
+            <div class="form-con">{{ $reg->getReceptionAccompanyText(true) ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">Gala Dinner</div>
+            <div class="form-con">{{ $reg->getDinnerAccompanyText(true) ?? '' }}</div>
+        </li>
+    </ul>
+
+    <div class="price-box">
+        <strong class="tit text-orange">Total Amount : {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
+        <div class="price-info">
+            <p>
+                <span>
+                    {{ $reg->getCategoryText() ?? '' }}
+                </span>
+                <span>
+                    {{ $reg->getGolfYnText() ?? '' }}
+                </span>
+            </p>
+            <p>
+                <span>
+                    {{ $reg->getReceptionYnText() ?? '' }}
+                </span>
+                <span>
+                    {{ $reg->getDinnerYnText() ?? '' }}
+                </span>
+            </p>
+            <p>
+                <span>
+                    {{ $reg->getRegistrationAccompanyText() ?? '' }}
+                </span>
+                <span>
+                    {{ $reg->getGolfAccompanyText() ?? '' }}
+                </span>
+            </p>
+            <p>
+                <span>
+                    {{ $reg->getReceptionAccompanyText() ?? '' }}
+                </span>
+                <span>
+                    {{ $reg->getDinnerAccompanyText() ?? '' }}
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="cst-table">
+            <caption class="hide">Check Refund Policy</caption>
+            <colgroup>
+                <col style="width:25%;">
+                <col style="width:25%;">
+                <col>
+            </colgroup>
+            <thead>
+            <tr>
+                <th colspan="3">Check Refund Policy </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <th rowspan="3">Cancellation Policy</th>
+                <td colspan="2" class="text-left">
+                    <ul class="list-type list-type-bar text-skyblue">
+                        <li>Cancellation can be made via e-mail and must be confirmed by the secretariat. </li>
+                        <li>All bank charges for remittance fee must be paid by the registrant.</li>
+                        <li>All the valid refund will be processed within 16 days after the last day of the congress, and the cancellation charge shall be
+                            deducted from the refund amount.
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <th>Cancellation by August 10, 2026</th>
+                <td class="text-left">Full Refund</td>
+            </tr>
+            <tr>
+                <th>Cancellation from August 11, 2026</th>
+                <td class="text-left">No Refund</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <ul class="write-wrap mt-20">
+        <li>
+            <div class="form-tit text-center">
+                Select Payment Method
+            </div>
+        </li>
+        <li>
+            <div class="form-tit">Payment Method</div>
+            <div class="form-con">
+                {{ $registrationConfig['payment_method'][$reg->payment_method ?? ''] ?? '' }}
+            </div>
+        </li>
+        @if( ($reg->payment_method ?? '') == 'B')
+        <li class="bank_li" style="{{ ($reg->payment_method ?? '') == 'B' ? '' : 'display:none;' }}">
+            <div class="form-tit"><strong class="required">*</strong> Sender’s Name</div>
+            <div class="form-con">
+                {{ $reg->send_name ?? '' }}
+            </div>
+        </li>
+        <li class="bank_li" style="{{ ($reg->payment_method ?? '') == 'B' ? '' : 'display:none;' }}">
+            <div class="form-tit"><strong class="required">*</strong> Remittance Date</div>
+            <div class="form-con">
+                {{ $reg->send_date ?? '' }}
+            </div>
+        </li>
+        <li>
+            <div class="form-tit">Bank Name</div>
+            <div class="form-con">Hana Bank</div>
+        </li>
+        <li>
+            <div class="form-tit">Account Beneficiary</div>
+            <div class="form-con">KOREAN ARTHROSCOPY SOCIETY</div>
+        </li>
+        <li>
+            <div class="form-tit">Account Number</div>
+            <div class="form-con">177-910024-44204</div>
+        </li>
+        <li>
+            <div class="form-tit">Swift Code</div>
+            <div class="form-con">KOEXKRSE</div>
+        </li>
+        <li>
+            <div class="form-tit">Bank Address</div>
+            <div class="form-con">Boramae Academy Tower, 16, Boramae-ro 5-ga-gil, Dongjak-gu, Seoul</div>
+        </li>
+        @endif
+        @if( ($reg->payment_method ?? '') == 'C')
+        <li>
+            <div class="form-con">
+                <ul class="list-type list-type-dot">
+                    <li>Payment by credit card is possible only through the online registration system.</li>
+                    <li>All service charges of credit cards are to be paid by the registrants.</li>
+                    <li>The actual charged amount may differ according to the exchange rate.</li>
+                </ul>
+            </div>
+        </li>
+        @endif
+    </ul>
+</fieldset>
+
+@section('reg-script')
+    <script>
+        //cancle
+        $(document).on('click', '.btn-cancle', function() {
+            if(confirm("Registration has not been completed. Do you really want to cancel?")){
+                location.href="{{ route('registration.guideline') }}"
+            }else{
+                return false;
+            }
+        });
+
+        $(document).on('submit', form, function () {
+            if ( !$("[name='agree']").is(":checked") ) {
+                alert('Registration is available after agreeing to the cancellation policy.');
+                $("[name='agree']").focus();
+                return false;
+            }
+            if ( !$("[name='payment_method']").is(":checked") ) {
+                alert('Please select Payment Method.');
+                $("[name='payment_method']").focus();
+                return false;
+            }
+            if ( $("[name='payment_method']:checked").val() == 'B' ) {
+                if ( isEmpty($("[name='send_name']").val()) ) {
+                    alert('Please enter Sender’s Name.');
+                    $("[name='send_name']").focus();
+                    return false;
+                }
+                if ( isEmpty($("[name='send_date']").val()) ) {
+                    alert('Please enter Remittance Date.');
+                    $("[name='send_date']").focus();
+                    return false;
+                }
+            }
+
+            //캡챠
+            @if(checkUrl() != 'admin')
+            if (isEmpty($("#captcha_input").val())) {
+                alert('Please enter Security Check.');
+                $("#captcha_input").focus();
+                return false;
+            }
+            if ( $("#captcha_input").data('chk') == 'N' ) {
+                alert('Please check Security Check.');
+                $("#captcha_input").focus();
+                return false;
+            }
+            @endif
+
+            boardSubmit();
+        });
+    </script>
+@endsection
