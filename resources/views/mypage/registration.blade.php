@@ -11,9 +11,9 @@
                 @if(!empty($reg->sid) && ($reg->payment_status ?? '') == 'C')
                     <a href="{{ route('mypage.receipt', ['sid' => $reg->sid]) }}" class="btn btn-type1 color-type1 call-popup" data-name="registration-receipt" data-width="700" data-height="600">Receipt</a>
                 @endif
-                @if(!empty($reg->sid))
+                <!-- @if(!empty($reg->sid))
                 <a href="javascript:alert('Will be Updated.')" class="btn btn-type1 color-type3">Invitation letter</a>
-                @endif
+                @endif -->
             </div>
 
             @if(!empty($reg->sid))

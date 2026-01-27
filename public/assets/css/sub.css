@@ -157,7 +157,7 @@
     background-image: url('../image/sub/ic_subTit.png');
 }
 .con-tit-wrap {
-    margin: 20px 0 15px;
+    margin: 20px 0 10px;
 }
 .con-tit-wrap:has(p) {
     display: flex;
@@ -169,6 +169,7 @@
     padding-left: 14px;
     font-size: 20px;
     font-weight: 700;
+    line-height: 1.2;
 }
 .con-tit::before {
     content: '';
@@ -1548,6 +1549,13 @@ background: #F8F8F8;
     font-weight: 500;
     background-color: rgba(240, 246, 255, 0.60);
 }
+.btn-wrap.type-regi {
+    margin-top: 10px;
+    padding-left: 15px;
+}
+.btn-wrap.type-regi .btn.btn-type1 {
+    height: 40px;
+}
 
 
 
@@ -1601,6 +1609,7 @@ background: #F8F8F8;
 }
 .price-info{
     margin-top: 20px;
+    text-align: left;
 }
 .price-info span{
     display: inline-block;

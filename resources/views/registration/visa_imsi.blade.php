@@ -42,7 +42,7 @@
                     <img src="/assets/image/sub/img_invitation.png" alt="">
                     <ul class="list-type list-type-dot">
                         <li>The Organizing Committee is pleased to provide a Letter of Invitation for participants of APKASS 2026 Korea & ICKAS 2026 who require it for their visa application to visit Korea.</li>
-                        <li>Please be advised that the Letter of Invitation will be provided only to the participants who have completed the registration with the full payment.</li>
+                        <li>Please be advised that the Letter of Invitation will be provided only to participants who have completed registration with full payment.</li>
                         <li>To request the Letter of Invitation, please send an email to the secretariat at <a href="mailto:reg@apkass2026korea.org">reg@apkass2026korea.org</a> with your registration information.</li>
                         <li>We do not provide any notarization services related to visas.</li>
                     </ul>

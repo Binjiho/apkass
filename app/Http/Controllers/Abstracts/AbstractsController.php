@@ -77,6 +77,8 @@ class AbstractsController extends Controller
         return view('abstracts.modify', $this->abstractsServices->upsertService($request));
     }
 
+
+
     public function complete(Request $request)
     {
         view()->share([

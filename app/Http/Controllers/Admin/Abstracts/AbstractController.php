@@ -38,6 +38,12 @@ class AbstractController extends Controller
         return view($view, $this->abstractServices->remailService($request));
     }
 
+    public function memo(Request $request)
+    {
+        $view = "admin.abstracts.popup.memo";
+        return view($view, $this->abstractServices->memoService($request));
+    }
+
 
     public function excel(Request $request)
     {

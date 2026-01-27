@@ -102,20 +102,49 @@
                     <table style="width: 100%;border-collapse: collapse;border-spacing: 0;">
                         <tbody>
                         <tr>
-                            <th scope="col" style="padding:20px 30px; background-color:#DDE6F4; text-align: center;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 40px;font-weight: 700;line-height: 1; color: #122F58;">
-                                <strong style="font-weight: 700;">R E C E I P T</strong>
+                            <th scope="col" style="padding:20px 30px; background-color:#e6efff; color:#144393; text-align: center;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 26px;font-weight: 400;line-height: 1.5; letter-spacing: 0.02em;">
+                                <strong style="font-weight: 700;">RECEIPT</strong>
                             </th>
                         </tr>
                         <tr>
-                            <td style="padding: 30px 20px 0;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.5">
+                            <td scope="col" style="padding:30px; font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 400;text-align: left;line-height: 1.7;">
+                                Thank you for registering for APKASS 2026 Korea & ICKAS 2026.
+                                <br><br>
+                                We are pleased to inform you that your registration has been successfully processed along with the appropriate payment.<br>
+                                Please find below the confirmation of your registration details :
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0 20px;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.5">
                                 <table style="width: 100%;border-collapse: collapse;border-spacing: 0;">
                                     <tbody>
                                     <tr>
+                                        <th scope="row" colspan="2" style="width: 100%;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: center;">
+                                            Personal Information
+                                        </th>
+                                    </tr>
+                                    <tr>
                                         <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
-                                            Country
+                                            Date of Registration
                                         </th>
                                         <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
-                                            {{ $country_list[$reg->user->country ?? '']['name'] ?? '' }}
+                                            {{ $reg->created_at ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Date of Issue
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ substr($reg->payment_at,0,10) }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Registration Number
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $reg->reg_num ?? '' }}
                                         </td>
                                     </tr>
                                     <tr>
@@ -135,28 +164,107 @@
                                         </td>
                                     </tr>
                                     <tr>
+                                        <th scope="row" colspan="2" style="width: 100%;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: center;">
+                                            Registration Category
+                                        </th>
+                                    </tr>
+
+                                    <tr>
                                         <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
-                                            Total Amount
+                                            Registration Period
                                         </th>
                                         <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
-                                            {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) ?? '' }}
+                                            {{ $registrationConfig['round'][$reg->round] ?? '' }}
                                         </td>
                                     </tr>
                                     <tr>
                                         <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
-                                            Registration detail
+                                            Registration Category
                                         </th>
                                         <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
-                                            <ul style="padding-left: 20px;">
-                                                <li>{{ $reg->getCategoryText() ?? '' }}</li>
-                                                <li>{{ $reg->getGolfYnText() ?? '' }}</li>
-                                                <li>{{ $reg->getReceptionYnText() ?? '' }}</li>
-                                                <li>{{ $reg->getDinnerYnText() ?? '' }}</li>
-                                                <li>{{ $reg->getRegistrationAccompanyText() ?? '' }}</li>
-                                                <li>{{ $reg->getGolfAccompanyText() ?? '' }}</li>
-                                                <li>{{ $reg->getReceptionAccompanyText() ?? '' }}</li>
-                                                <li>{{ $reg->getDinnerAccompanyText() ?? '' }}</li>
-                                            </ul>
+                                            {{ $reg->getCategoryText() ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" colspan="2" style="width: 100%;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: center;">
+                                            Optional Programs
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Golf Competition
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $reg->getGolfYnText(true) ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Welcome Reception
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $reg->getReceptionYnText(true) ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Gala Dinner
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $reg->getDinnerYnText(true) ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" colspan="2" style="width: 100%;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: center;">
+                                            Accompanying Person
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Registration of Accompanying Person
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $reg->getRegistrationAccompanyText(true) ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Golf Competition
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $reg->getGolfAccompanyText(true) ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Welcome Reception
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $reg->getReceptionAccompanyText(true) ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Gala Dinner
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $reg->getDinnerAccompanyText(true) ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Payment Method
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $registrationConfig['payment_method'][$reg->payment_method] ?? '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
+                                            Total Paid
+                                        </th>
+                                        <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
+                                            {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) ?? '' }}
                                         </td>
                                     </tr>
                                     </tbody>
@@ -179,7 +287,7 @@
             </tr>
             <tr>
                 <td style="background-color: #1E242E; color:#fff; padding:15px; font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 400;text-align: center;line-height: 1.7;">
-                    Copyright ⓒ APKASS 2026.  All Rights Reserved.
+                    Copyright ⓒ APKASS 2026 & ICKAS 2026 Secretariat.  All Rights Reserved.
                 </td>
             </tr>
             </tbody>

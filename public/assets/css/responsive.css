@@ -611,6 +611,9 @@
         top: 8px;
         width: 5px;
     }
+    .list-type-bar > li:has(.btn-small):before{
+        top: 10px;
+    }
     .list-type-star > li:before {
         top: 1px;
     }

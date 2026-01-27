@@ -52,6 +52,7 @@ Route::controller(\App\Http\Controllers\Admin\Abstracts\AbstractController::clas
     Route::get('{step}/modify/{sid}', 'upsert')
         ->where('step', '1|2|3')
         ->name('abstract.modify');
+    Route::get('memo', 'memo')->name('abstract.memo');
 
     Route::get('excel', 'excel')->name('abstract.excel');
     Route::get('word', 'word')->name('abstract.word');

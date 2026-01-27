@@ -337,7 +337,7 @@
                             <td class="text-left">Catholic Univesrity of Korea</td>
                         </tr>
                         <tr>
-                            <th rowspan="2" class="bg-type1">International Affairs Committee</th>
+                            <th rowspan="3" class="bg-type1">International Affairs Committee</th>
                             <th colspan="2" class="bg-type1">Chair</th>
                             <td class="text-left">Joon Ho Wang</td>
                             <td class="text-left">Sungkyunkwan University</td>
@@ -346,6 +346,11 @@
                             <th colspan="2" class="bg-type1">Vice Chair</th>
                             <td class="text-left">Min Jung</td>
                             <td class="text-left">Yonsei University</td>
+                        </tr>
+						 <tr>
+                            <th colspan="2" class="bg-type1">Secretary</th>
+                            <td class="text-left">Dae Keun Suh</td>
+                            <td class="text-left">Kyung Hee University Hospital</td>
                         </tr>
                         <tr>
                             <th rowspan="2" class="bg-type2">Public Relations Committee</th>

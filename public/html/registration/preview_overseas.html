@@ -35,12 +35,6 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                         <img src="/assets/image/sub/img_register_preview.png" alt="">
                         <p>Please make sure your information is correct.</p>
                     </div>
-                    <ul class="write-wrap">
-                        <li>
-                            <div class="form-tit">Registration No.</div>
-                            <div class="form-con">{}</div>
-                        </li>
-                    </ul>
 
                     <div class="note-wrap mt-20">
                         <p class="title">Note</p>
@@ -54,6 +48,10 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                             <div class="form-tit text-center">
                                 Personal Information
                             </div>
+                        </li>
+                        <li>
+                            <div class="form-tit">Registration No.</div>
+                            <div class="form-con">{}</div>
                         </li>
                         <li>
                             <div class="form-tit">User ID (Email)</div>
@@ -132,12 +130,37 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                             <div class="form-tit">Gala Dinner</div>
                             <div class="form-con">{}</div>
                         </li>
+                        <!-- 26.01.27 -->
+                        <li>
+                            <div class="form-tit">Special Dietary <br>Accompanying Person #1</div>
+                            <div class="form-con">Vegetarian</div>
+                        </li>
+                        <li>
+                            <div class="form-tit">Special Dietary <br>Accompanying Person #2</div>
+                            <div class="form-con">None</div>
+                        </li>
+                        <li>
+                            <div class="form-tit">Special Dietary <br>Accompanying Person #3</div>
+                            <div class="form-con">Halal</div>
+                        </li>
+                        <!--// 26.01.27 -->
                     </ul>
 
-                    <div class="price-box">
+                    <!-- 26.01.27 -->
+                    <div class="price-box text-left"><!--// 클래스 text-left 추가 -->
                         <strong class="tit text-orange">Total Amount : USD 500</strong>
                         <div class="price-info">
-                            <p>
+                            <ul class="list-type list-type-dot">
+                                <li>DR. / MD (Non-Member): USD 450</li>
+                                <li>Golf Competition: Y - Free</li>
+                                <li>Welcome Reception: Y - Free </li>
+                                <li>Gala Dinner: Y - USD 100</li>
+                                <li>Registration of Accompanying Person: 3 people - USD 300 </li>
+                                <li>Accompanying Person - Golf Competition: 1 person</li>
+                                <li>Accompanying Person - Welcome Reception: 1 person</li>
+                                <li>Accompanying Person - Gala Dinner: 2 people - USD 150</li>
+                            </ul>
+                            <!-- <p>
                                 <span>DR. / MD (APKASS Member) : USD 350 </span>
                                 <span>Golf Competition : Y - Free</span>
                             </p>
@@ -152,9 +175,10 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                             <p>
                                 <span>Accompanying Person - Welcome Reception : N</span>
                                 <span>Accompanying Person  - Gala Dinner : Y - USD 100</span>
-                            </p>
+                            </p> -->
                         </div>
                     </div>
+                    <!--// 26.01.27 -->
                 
                     <div class="table-wrap">
                         <table class="cst-table">
@@ -203,7 +227,7 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                     
                     <ul class="write-wrap mt-20">
                         <li>
-                            <div class="form-tit text-center">
+                            <div class="form-tit text-center text-navy"><!--// 26.01.27 클래스 text-navy 추가 -->
                                 Select Payment Method
                             </div>
                         </li>

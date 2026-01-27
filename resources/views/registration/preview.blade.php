@@ -107,7 +107,7 @@
                         currency:"USD",
                         moid:generateRandomString(), // 가맹점에서 생성한 주문번호 셋팅
                         goodsName:"registration", // 상품명 (필수)
-                        amt:$("#tot_price").val(), // 결제 금액
+                        amt:$("#tot_price").val()*100, // 결제 금액
                         // taxFreeAmt:$("#tot_price").val(), // 결제 금액 (필수)
                         buyerName:"{{ $reg->user->first_name ?? '' }}{{ $reg->user->last_name ?? '' }}", // 고객명 (필수)
                         buyerTel:"{{ str_replace('-','',$reg->user->mobile ?? '') }}", // 고객전화번호 (필수)

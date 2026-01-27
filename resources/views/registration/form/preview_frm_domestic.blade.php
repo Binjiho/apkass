@@ -5,12 +5,6 @@
         <img src="/assets/image/sub/img_register_preview.png" alt="">
         <p>Please make sure your information is correct.</p>
     </div>
-    <ul class="write-wrap">
-        <li>
-            <div class="form-tit">Registration No.</div>
-            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
-        </li>
-    </ul>
 
     <div class="note-wrap mt-20">
         <p class="title">Note</p>
@@ -22,11 +16,15 @@
     <ul class="write-wrap">
         <li>
             <div class="form-tit text-center">
-                등록자 정보
+                Personal Information
             </div>
         </li>
         <li>
-            <div class="form-tit">User ID (Email)</div>
+            <div class="form-tit">Registration No.</div>
+            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">User ID (E-mail)</div>
             <div class="form-con">{{ $reg->user->uid ?? '' }}</div>
         </li>
         <li>
@@ -34,23 +32,23 @@
             <div class="form-con">{{ $country_list[$reg->user->country ?? '']['name'] ?? '' }}</div>
         </li>
         <li>
-            <div class="form-tit">성명 (국문)</div>
+            <div class="form-tit">Name (Kor.)</div>
             <div class="form-con">{{ $reg->user->name_kr ?? '' }}</div>
         </li>
         <li>
-            <div class="form-tit">성명 (영문)</div>
+            <div class="form-tit">Name (Eng.)</div>
             <div class="form-con">{{ $reg->user->first_name ?? '' }} {{ $reg->user->last_name ?? '' }}</div>
         </li>
         <li>
-            <div class="form-tit">소속 (국문)</div>
+            <div class="form-tit">Affiliation (Korean)</div>
             <div class="form-con">{{ $reg->user->sosok_kr ?? '' }}</div>
         </li>
         <li>
-            <div class="form-tit">소속 (영문)</div>
+            <div class="form-tit">Affiliation (English)</div>
             <div class="form-con">{{ $reg->user->affi ?? '' }}</div>
         </li>
         <li>
-            <div class="form-tit">의사면허번호</div>
+            <div class="form-tit">Medical License Number</div>
             <div class="form-con">{{ $reg->user->license_number ?? '' }}</div>
         </li>
         <li>
@@ -58,21 +56,21 @@
             <div class="form-con">{{ $reg->user->mobile ? '+'.$reg->user->ccode.' '.$reg->user->mobile : '' }}</div>
         </li>
         <li>
-            <div class="form-tit">특이식단</div>
+            <div class="form-tit"> Special Dietary</div>
             <div class="form-con">{{ $registrationConfig['special_diet'][$reg->special_diet ?? ''] ?? '' }}</div>
         </li>
         <li>
             <div class="form-tit text-center">
-                등록비 정보
+                Registration Information
             </div>
         </li>
         <li>
-            <div class="form-tit">등록구분</div>
+            <div class="form-tit">Registration Category</div>
             <div class="form-con">{{ $reg->getCategoryText() ?? '' }}</div>
         </li>
         @if($reg->category == 'A')
             <li>
-                <div class="form-tit">첨부파일</div>
+                <div class="form-tit">Upload File</div>
                 <div class="form-con">
                     <a href="{{ $reg->downloadUrl(1) }}" class="link">{{ $reg->filename1 ?? '' }}</a>
                 </div>
@@ -80,7 +78,7 @@
         @endif
         @if($reg->category == 'C' || $reg->category == 'D' || $reg->category == 'E' || $reg->category == 'F' || $reg->category == 'G')
             <li>
-                <div class="form-tit">첨부파일</div>
+                <div class="form-tit">Upload File</div>
                 <div class="form-con">
                     <a href="{{ $reg->downloadUrl(2) }}" class="link">{{ $reg->filename2 ?? '' }}</a>
                 </div>
@@ -89,7 +87,7 @@
 
         @if($reg->category == 'H' || $reg->category == 'I')
             <li>
-                <div class="form-tit">첨부파일</div>
+                <div class="form-tit">Upload File</div>
                 <div class="form-con">
                     <a href="{{ $reg->downloadUrl(3) }}" class="link">{{ $reg->filename3 ?? '' }}</a>
                 </div>
@@ -97,7 +95,7 @@
         @endif
         <li>
             <div class="form-tit text-center">
-                추가 프로그램 정보
+                Optional Programs
             </div>
         </li>
         <li>
@@ -114,7 +112,7 @@
         </li>
         <li>
             <div class="form-tit text-center">
-                Accompanying Person 정보
+                Accompanying Person
             </div>
         </li>
         <li>
@@ -133,49 +131,45 @@
             <div class="form-tit">Gala Dinner</div>
             <div class="form-con">{{ $reg->getDinnerAccompanyText(true) ?? '' }}</div>
         </li>
+        @if(!empty($reg->special_diet1_accompany))
+            <li>
+                <div class="form-tit">Special Dietary <br>Accompanying Person #1</div>
+                <div class="form-con">{{ $registrationConfig['special_diet'][$reg->special_diet1_accompany ?? ''] ?? '' }}</div>
+            </li>
+        @endif
+        @if(!empty($reg->special_diet2_accompany))
+            <li>
+                <div class="form-tit">Special Dietary <br>Accompanying Person #2</div>
+                <div class="form-con">{{ $registrationConfig['special_diet'][$reg->special_diet2_accompany ?? ''] ?? '' }}</div>
+            </li>
+        @endif
+        @if(!empty($reg->special_diet3_accompany))
+            <li>
+                <div class="form-tit">Special Dietary <br>Accompanying Person #3</div>
+                <div class="form-con">{{ $registrationConfig['special_diet'][$reg->special_diet3_accompany ?? ''] ?? '' }}</div>
+            </li>
+        @endif
     </ul>
 
-    <div class="price-box">
-        <strong class="tit text-orange">Total Amount : {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
+    <div class="price-box text-left">
+        <strong class="tit text-orange">Total Amount: {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
         <div class="price-info">
-            <p>
-                <span>
-                    {{ $reg->getCategoryText() ?? '' }}
-                </span>
-                <span>
-                    {{ $reg->getGolfYnText() ?? '' }}
-                </span>
-            </p>
-            <p>
-                <span>
-                    {{ $reg->getReceptionYnText() ?? '' }}
-                </span>
-                <span>
-                    {{ $reg->getDinnerYnText() ?? '' }}
-                </span>
-            </p>
-            <p>
-                <span>
-                    {{ $reg->getRegistrationAccompanyText() ?? '' }}
-                </span>
-                <span>
-                    {{ $reg->getGolfAccompanyText() ?? '' }}
-                </span>
-            </p>
-            <p>
-                <span>
-                    {{ $reg->getReceptionAccompanyText() ?? '' }}
-                </span>
-                <span>
-                    {{ $reg->getDinnerAccompanyText() ?? '' }}
-                </span>
-            </p>
+            <ul class="list-type list-type-dot">
+                <li id="category_text">{{ !empty($reg->sid) ? $reg->getCategoryText() ?? '' : '' }}</li>
+                <li id="golf_yn_text">{{ !empty($reg->sid) ? $reg->getGolfYnText() ?? '' : '' }}</li>
+                <li id="reception_yn_text"> {{ !empty($reg->sid) ? $reg->getReceptionYnText() ?? '' : '' }}</li>
+                <li id="dinner_yn_text">{{ !empty($reg->sid) ? $reg->getDinnerYnText() ?? '' : '' }}</li>
+                <li id="registration_accompany_text"> {{ !empty($reg->sid) ? $reg->getRegistrationAccompanyText() ?? '' : '' }}</li>
+                <li id="golf_accompany_text">{{ !empty($reg->sid) ? $reg->getGolfAccompanyText() ?? '' : '' }}</li>
+                <li id="reception_accompany_text">{{ !empty($reg->sid) ? $reg->getReceptionAccompanyText() ?? '' : '' }}</li>
+                <li id="dinner_accompany_text">{{ !empty($reg->sid) ? $reg->getDinnerAccompanyText() ?? '' : '' }}</li>
+            </ul>
         </div>
     </div>
 
     <div class="table-wrap">
         <table class="cst-table">
-            <caption class="hide">환불 정책 확인</caption>
+            <caption class="hide">Check Refund Policy</caption>
             <colgroup>
                 <col style="width:25%;">
                 <col style="width:25%;">
@@ -183,14 +177,17 @@
             </colgroup>
             <thead>
             <tr>
-                <th colspan="3">환불 정책 확인 </th>
+                <th colspan="3">Check Refund Policy</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <th rowspan="3">환불 정책 </th>
+                <th rowspan="3">Cancellation Policy</th>
                 <td colspan="2">
-                    <strong class="text-skyblue">등록비 환불은 8월 10일까지 reg@apkass2026korea.org를 통해 신청이 가능하며, 이후 접수된 건에 대해서는 환불이 불가합니다.</strong>
+                    <strong class="text-skyblue" style="display:block; text-align:left;">- 등록 취소는 이메일(<a href="mailto:reg@apkass2026korea.org" style="color:#4aa3df; text-decoration:none;">reg@apkass2026korea.org</a>)을 통해서만 가능하며, 반드시 사무국의 확인(회신)을 받으셔야 합니다.<br>
+					- 취소 요청 시 등록 계정 정보를 함께 보내주시기 바랍니다. <br>
+					- 환불 처리에는 영업일 기준 최대 7일이 소요될 수 있습니다.<br>
+					- 등록비 환불 시 발생하는 모든 은행 송금 수수료는 등록자 본인 부담입니다. </strong>
                 </td>
             </tr>
             <tr>
@@ -202,7 +199,7 @@
                 <td class="text-left">환불불가 </td>
             </tr>
             <tr>
-                <td colspan="3">
+                <td colspan="3" style="background-color:#FFF7E9;">
                     <div class="checkbox-wrap cst text-center">
                         <label class="checkbox-group"><input type="checkbox" name="agree" id="agree" value="Y" {{ ($reg->agree ?? '')=='Y' ? 'checked' : '' }}>등록비 환불 규정에 동의합니다. </label>
                     </div>
@@ -214,12 +211,12 @@
 
     <ul class="write-wrap mt-20">
         <li>
-            <div class="form-tit text-center">
-                결제 방법 선택
+            <div class="form-tit text-center text-navy">
+                Select Payment Method
             </div>
         </li>
         <li>
-            <div class="form-tit">결제 방법</div>
+            <div class="form-tit">Payment Method</div>
             <div class="form-con">
                 <div class="radio-wrap cst">
                     @foreach($registrationConfig['payment_method'] as $key => $val)

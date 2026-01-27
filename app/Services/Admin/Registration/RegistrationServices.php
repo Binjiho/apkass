@@ -446,11 +446,14 @@ class RegistrationServices extends AppServices
             $email = $request->email;
         }
 
+        $country_list = Country::orderBy('sid')->get()->keyBy('sid');
+        $country_name = $country_list[$reg->user->country ?? '']['name'] ?? '';
+
         // 메일 발송
         $mailData = [
             'receiver_name' => $reg->user->first_name.' '.$reg->user->last_name,
             'receiver_email' => $email,
-            'body' => view("template.".$request->template_type, ['reg' => $reg])->render(),
+            'body' => view("template.".$request->template_type, ['reg' => $reg, 'country_name'=>$country_name])->render(),
         ];
 
         $mailResult = (new MailRealSendServices())->mailSendService($mailData, $request->template_type);

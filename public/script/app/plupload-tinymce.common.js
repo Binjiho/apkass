@@ -57,6 +57,15 @@ tinymce.init({
         'alignright alignjustify | bullist numlist outdent indent | ' +
         'removeformat | help',
 
+    // CSS/스타일 필터링 제거
+    // valid_elements: '*[*]',
+    // valid_children: '+body[style],+body[script]',
+    // extended_valid_elements: '*[*]',
+    // valid_styles: { '*': '*' },
+    // invalid_styles: {},
+    // verify_html: false,
+    // cleanup: false,
+
     paste_webkit_styles: 'all',  // 웹킷 스타일 유지
 
     relative_urls: false,
@@ -104,6 +113,7 @@ const pluploadInit = (addOption = {}) => {
         silverlight_xap_url: '/script/Moxie.xap',
         url: '/common/plUpload',
         dragdrop: true,
+        max_file_count: 1, // 한 번에 하나씩만 업로드하여 순서 보장
         headers: {
             Accept: 'application/json',
             'X-CSRF-TOKEN': $('meta[name=csrf-token]').attr('content')

@@ -1130,6 +1130,15 @@ class AbstractsServices extends AppServices
         return $this->data;
     }
 
+    public function memoService(Request $request)
+    {
+        $abs = AbstractApply::findOrFail($request->sid);
+
+        $this->data['abs'] = $abs;
+
+        return $this->data;
+    }
+
     public function dataAction(Request $request)
     {
         switch ($request->case) {
@@ -1150,6 +1159,8 @@ class AbstractsServices extends AppServices
 
             case 'resend-mail':
                 return $this->resendMail($request);
+            case 'memo-write':
+                return $this->memoWrite($request);
 
 
             case 'add-affiliation':
@@ -1384,6 +1395,27 @@ class AbstractsServices extends AppServices
                 'case' => true,
                 'msg' => '수정 되었습니다.',
                 'location' => $this->ajaxActionLocation('reload'),
+            ]);
+        } catch (\Exception $e) {
+            return $this->dbRollback($e);
+        }
+    }
+
+    private function memoWrite(Request $request)
+    {
+        $this->transaction();
+
+        try {
+            $registration = AbstractApply::findOrFail($request->sid);
+            $registration->memo = $request->memo;
+            $registration->update();
+
+            $this->dbCommit('관리자 - 초록접수 메모 수정');
+
+            return $this->returnJsonData('alert', [
+                'case' => true,
+                'msg' => '수정 되었습니다.',
+                'winClose' => $this->ajaxActionWinClose(true),
             ]);
         } catch (\Exception $e) {
             return $this->dbRollback($e);

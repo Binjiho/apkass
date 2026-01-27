@@ -134,6 +134,19 @@ class CommonServices extends AppServices
                 $target_name = $boardFile->getFriendlyFileName(4);
                 $this->data = ['realfile' => $boardFile->realfile4, 'filename' => $target_name];
                 break;
+
+            case 'reg_excel1':
+                $board = RegistrationApply::findOrFail($sid);
+                $this->data = ['realfile' => $board->realfile1, 'filename' => $board->filename1];
+                break;
+            case 'reg_excel2':
+                $board = RegistrationApply::findOrFail($sid);
+                $this->data = ['realfile' => $board->realfile2, 'filename' => $board->filename2];
+                break;
+            case 'reg_excel3':
+                $board = RegistrationApply::findOrFail($sid);
+                $this->data = ['realfile' => $board->realfile3, 'filename' => $board->filename3];
+                break;
             default:
                 return notFoundRedirect();
 

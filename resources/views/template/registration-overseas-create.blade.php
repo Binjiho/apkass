@@ -26,8 +26,8 @@
                     <td scope="col" style="padding:30px; font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 400;text-align: left;line-height: 1.7;">
                         Dear {{ $userConfig['title'][$reg->user->title ?? ''] ?? '' }} {{ $reg->user->first_name ?? '' }} {{ $reg->user->last_name ?? '' }}
                         <br><br>
-                        Thank your for your registration for the APKASS 2026 Korea & ICKAS 2026. <br>
-                        Please refer to the registration and payment information below
+                        Thank you for your registration for the APKASS 2026 Korea & ICKAS 2026. <br>
+                        Please refer to the registration and payment information below.
                     </td>
                 </tr>
                 <tr>
@@ -49,7 +49,7 @@
                             </tr>
                             <tr>
                                 <th scope="row" style="width: 150px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 700;color: #000000;line-height: 1.3;text-align: left;">
-                                    User ID (Email)
+                                    User ID (E-mail)
                                 </th>
                                 <td style="width: 470px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.3">
                                     {{ $reg->user->uid ?? '' }}
@@ -218,14 +218,14 @@
                                     Total Amount : {{ $registrationConfig['price_unit'][$reg->price_unit] }} {{ number_format($reg->tot_price) }}
                                 </td>
                             </tr>
-                            <tr>
+                            <!-- <tr>
                                 <td scope="row" style="width: 100%;padding: 10px 15px;background-color: #fff;border: 1px solid #dddddd; border-top:0; font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 400;color: #000000;line-height: 1.3;text-align: center;">
                                     {{ $reg->getCategoryText() ?? '' }} | {{ $reg->getGolfYnText() ?? '' }}<br>
                                     {{ $reg->getReceptionYnText() ?? '' }} | {{ $reg->getDinnerYnText() ?? '' }}<br>
                                     {{ $reg->getRegistrationAccompanyText() ?? '' }} | {{ $reg->getGolfAccompanyText() ?? '' }}<br>
                                     {{ $reg->getReceptionAccompanyText() ?? '' }} | {{ $reg->getDinnerAccompanyText() ?? '' }}
                                 </td>
-                            </tr>
+                            </tr> -->
                             </tbody>
                         </table>
                     </td>
@@ -254,9 +254,9 @@
                                     <ul style="padding-left: 20px;">
                                         <li>Cancellation can be made via e-mail and must be confirmed by the secretariat. </li>
                                         <li>All bank charges for remittance fee must be paid by the registrant.</li>
-                                        <li>All the valid refund will be processed within 16 days after the last day of the congress, and the cancellation charge shall be
+                                        <!-- <li>All the valid refund will be processed within 16 days after the last day of the congress, and the cancellation charge shall be
                                             deducted from the refund amount.
-                                        </li>
+                                        </li> -->
                                     </ul>
                                 </td>
                             </tr>
@@ -360,14 +360,15 @@
                 <tr>
                     <td scope="col" style="padding:30px 30px 0; font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 400;text-align: left;line-height: 1.7;">
                         * A remitter’s name MUST BE SAME as the registrant’s name. <br>
-                        * I the remitter’s name is different from the name of the registrant, please send a copy of the transfer receipt to the APKASS 2026 Korea &
-                        ICKAS 2026 Secretariat <a href="maito:reg@apkass2026korea.org">reg@apkass2026korea.org</a>.<br>
-                        The registrant’s and remitter’s names should be stated in the email
+                        * I the remitter’s name is different from the name of the registrant, please send a
+                        &nbsp;&nbsp;copy of the transfer receipt to the APKASS 2026 Korea &amp; ICKAS 2026 Secretariat
+                        &nbsp;&nbsp;<a href="maito:reg@apkass2026korea.org">reg@apkass2026korea.org</a>.<br>
+                        * The registrant’s and remitter’s names should be stated in the email
                     </td>
                 </tr>
                 <tr>
                     <td style="padding-top: 50px;text-align: center;">
-                        <a href="{{ env('APP_URL') }}" target="_blank"><img src="{{ env('APP_URL') }}/assets/image/mail/btn_main_home.jpg" alt="APKASS 2026 Website"></a>
+                        <a href="{{ env('APP_URL') }}" target="_blank"><img src="{{ env('APP_URL') }}/assets/image/mail/btn_main_home_abstract.jpg" alt="Go to Website"></a>
                     </td>
                 </tr>
                 </tbody>

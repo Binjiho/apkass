@@ -3,19 +3,16 @@
 
     <ul class="write-wrap mt-20">
         <li>
-            <div class="form-tit">Registration No.</div>
-            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
-        </li>
-    </ul>
-
-    <ul class="write-wrap mt-20">
-        <li>
             <div class="form-tit text-center">
                 등록자 정보
             </div>
         </li>
         <li>
-            <div class="form-tit">User ID (Email)</div>
+            <div class="form-tit">Registration No.</div>
+            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">User ID (E-mail)</div>
             <div class="form-con">{{ $reg->user->uid ?? '' }}</div>
         </li>
         <li>
@@ -44,7 +41,7 @@
         </li>
         <li>
             <div class="form-tit">Cell Phone</div>
-            <div class="form-con">{{ $reg->user->mobile ?? '' }}</div>
+            <div class="form-con">+{{ $country_list[$reg->user->country ?? '']['code'] ?? '' }} {{ $reg->user->mobile ?? '' }}</div>
         </li>
         <li>
             <div class="form-tit">특이식단</div>
@@ -125,7 +122,7 @@
     </ul>
 
     <div class="price-box">
-        <strong class="tit text-orange">Total Amount : {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
+        <strong class="tit text-orange">Total Amount: {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
         <div class="price-info">
             <p>
                 <span>

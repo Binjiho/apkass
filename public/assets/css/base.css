@@ -99,6 +99,10 @@ body.ovh{
 .text-skyblue{
     color: #0076D1 !important;
 }
+.text-navy {
+    color: #144393 !important;
+}
+
 .link,
 .link *,
 .link:hover,
@@ -237,6 +241,10 @@ body.ovh{
     height: 1px;
     background-color: #111;
 }
+.list-type-bar > li:has(.btn-small):before{
+    top: 16px;
+}
+
 .list-type-bar.text-red > li:before,
 .list-type-bar > li.text-red:before{
     background-color: #dc2525;

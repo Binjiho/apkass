@@ -357,9 +357,7 @@ class RegistrationServices extends AppServices
         $edate2 = \Carbon\Carbon::parse($regSetting->edate2);
 
         // 2. 시작일보다 이전인 경우
-        if ($now->lessThan($sdate1)) {
-            $round = 0;
-        }
+        $round = 0;
         if ($now->greaterThan($sdate1) && $now->lessThan($edate1)) {
             $round = 1;
         }

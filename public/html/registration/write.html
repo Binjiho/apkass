@@ -224,8 +224,9 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                                         </div>
                                     </td>
                                 </tr>
+                                <!-- 26.01.27 -->
                                 <tr>
-                                    <th>Exhibitor</th>
+                                    <th>Exhibitor / Company</th>
                                     <td>
                                         <div class="radio-wrap cst text-center">
                                             <label class="radio-group">
@@ -241,23 +242,7 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                                         </div>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <th>Company</th>
-                                    <td>
-                                        <div class="radio-wrap cst text-center">
-                                            <label class="radio-group">
-                                                <input type="radio" name="" id="">KRW 150,000
-                                            </label>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="radio-wrap cst text-center">
-                                            <label class="radio-group">
-                                                <input type="radio" name="" id="" checked>KRW 200,000
-                                            </label>
-                                        </div>
-                                    </td>
-                                </tr>
+                                <!--// 26.01.27 -->
                             </tbody>
                         </table>
                     </div>
@@ -269,7 +254,7 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                                 <ul class="list-type list-type-bar text-red">
                                     <li>APKASS Member는, 링크에 접속 후 로그인 하여 회원 상태를 켭쳐하여 업로드 하거나, 회원비 납부 후 받은 Confirmation/Renewal를 첨부해 주세요. <br>
                                         첨부 가능한 파일 : jpg, gif, png, pdf</li>
-                                    <li>APKASS 회원 상태를 확인하시려면, 우측 버튼을 클릭하세요.</li>
+                                    <li>APKASS 회원 상태를 확인하시려면, 우측 버튼을 클릭하세요. <a href="#n" class="btn btn-small color-type3">Cancel</a></li>
                                     <li>첨부된 서류가 적합하지 않을 경우, 등록이 반려될 수 있습니다. </li>
                                 </ul>
                                 <div class="filebox mt-10">
@@ -445,8 +430,8 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                                 <div class="radio-wrap cst">
                                     <label class="radio-group"><input type="radio" name="" id="">None </label>
                                     <label class="radio-group"><input type="radio" name="" id="">1 person - KRW 150,000</label>
-                                    <label class="radio-group"><input type="radio" name="" id="">2 person - KRW 300,000</label>
-                                    <label class="radio-group"><input type="radio" name="" id="">3 person - KRW 450,000</label>
+                                    <label class="radio-group"><input type="radio" name="" id="">2 people - KRW 300,000</label><!--// 26.01.27 -->
+                                    <label class="radio-group"><input type="radio" name="" id="">3 people - KRW 450,000</label><!--// 26.01.27 -->
                                 </div>
                             </div>
                         </li>
@@ -456,8 +441,8 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                                 <div class="radio-wrap cst">
                                     <label class="radio-group"><input type="radio" name="" id="">None </label>
                                     <label class="radio-group"><input type="radio" name="" id="">1 person</label>
-                                    <label class="radio-group"><input type="radio" name="" id="">2 person</label>
-                                    <label class="radio-group"><input type="radio" name="" id="">3 person</label>
+                                    <label class="radio-group"><input type="radio" name="" id="">2 people</label><!--// 26.01.27 -->
+                                    <label class="radio-group"><input type="radio" name="" id="">3 people</label><!--// 26.01.27 -->
                                 </div>
                             </div>
                         </li>
@@ -467,8 +452,8 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                                 <div class="radio-wrap cst">
                                     <label class="radio-group"><input type="radio" name="" id="">None </label>
                                     <label class="radio-group"><input type="radio" name="" id="">1 person</label>
-                                    <label class="radio-group"><input type="radio" name="" id="">2 person</label>
-                                    <label class="radio-group"><input type="radio" name="" id="">3 person</label>
+                                    <label class="radio-group"><input type="radio" name="" id="">2 people</label><!--// 26.01.27 -->
+                                    <label class="radio-group"><input type="radio" name="" id="">3 people</label><!--// 26.01.27 -->
                                 </div>
                             </div>
                         </li>
@@ -478,17 +463,60 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                                 <div class="radio-wrap cst">
                                     <label class="radio-group"><input type="radio" name="" id="">None </label>
                                     <label class="radio-group"><input type="radio" name="" id="">1 person - KRW 100,000</label>
-                                    <label class="radio-group"><input type="radio" name="" id="">2 person - KRW 200,000</label>
-                                    <label class="radio-group"><input type="radio" name="" id="">3 person - KRW 300,000</label>
+                                    <label class="radio-group"><input type="radio" name="" id="">2 people - KRW 200,000</label><!--// 26.01.27 -->
+                                    <label class="radio-group"><input type="radio" name="" id="">3 people - KRW 300,000</label><!--// 26.01.27 -->
                                 </div>
                             </div>
                         </li>
+                        <!-- 26.01.27 -->
+                        <li>
+                            <div class="form-tit"><strong class="required">*</strong> Special Dietary <br>Accompanying Person #1</div>
+                            <div class="form-con">
+                                <div class="radio-wrap cst">
+                                    <label class="radio-group"><input type="radio" name="" id="">None </label>
+                                    <label class="radio-group"><input type="radio" name="" id="">Vegetarian</label>
+                                    <label class="radio-group"><input type="radio" name="" id="">Halal</label>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="form-tit"><strong class="required">*</strong> Special Dietary <br>Accompanying Person #2</div>
+                            <div class="form-con">
+                                <div class="radio-wrap cst">
+                                    <label class="radio-group"><input type="radio" name="" id="">None </label>
+                                    <label class="radio-group"><input type="radio" name="" id="">Vegetarian</label>
+                                    <label class="radio-group"><input type="radio" name="" id="">Halal</label>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="form-tit"><strong class="required">*</strong> Special Dietary <br>Accompanying Person #3</div>
+                            <div class="form-con">
+                                <div class="radio-wrap cst">
+                                    <label class="radio-group"><input type="radio" name="" id="">None </label>
+                                    <label class="radio-group"><input type="radio" name="" id="">Vegetarian</label>
+                                    <label class="radio-group"><input type="radio" name="" id="">Halal</label>
+                                </div>
+                            </div>
+                        </li>
+                        <!--// 26.01.27 -->
                     </ul>
 
-                    <div class="price-box">
+                    <!-- 26.01.27 -->
+                    <div class="price-box text-left"><!--// 클래스 text-left 추가 -->
                         <strong class="tit text-orange">Total Amount : KRW 400,000</strong>
                         <div class="price-info">
-                            <p>
+                            <ul class="list-type list-type-dot">
+                                <li>DR. / MD (Non-Member): KRW 600,000</li>
+                                <li>Golf Competition: N</li>
+                                <li>Welcome Reception: Y - Free </li>
+                                <li>Gala Dinner: N</li>
+                                <li>Registration of Accompanying Person: 3 people - KRW 450,000 </li>
+                                <li>Accompanying Person - Golf Competition: 3 people</li>
+                                <li>Accompanying Person - Welcome Reception: 2 people </li>
+                                <li>Accompanying Person - Gala Dinner: 2 people - KRW 200,000</li>
+                            </ul>
+                            <!-- <p>
                                 <span>DR. / MD (APKASS Member) : KRW 500,000</span>
                                 <span>Golf Competition : Y - Free</span>
                             </p>
@@ -503,9 +531,10 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                             <p>
                                 <span>Accompanying Person - Welcome Reception : N</span>
                                 <span>Accompanying Person  - Gala Dinner : Y - KRW 100,000</span>
-                            </p>
+                            </p> -->
                         </div>
                     </div>
+                    <!--// 26.01.27 -->
 
                     <div class="sub-tit-wrap">
                         <h4 class="sub-tit">Security Check</h4>
@@ -518,7 +547,7 @@ include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
                                     <img src="/assets/image/sub/ic_refresh.png" class="refresh" onclick="refresh_captcha();return false;">
                                     <input type="text" name="captcha" id="captcha" class="form-item">
                                 </div>
-                                <p class="text-skyblue mt-10">* For information security, you can register as a member after entering the text written below.</p>
+                                <p class="text-skyblue mt-10">* For security purposes, please enter the text shown above to complete your registration.</p><!--// 26.01.27 -->
                             </div>
                         </li>
                     </ul>

@@ -3,19 +3,16 @@
 
     <ul class="write-wrap mt-20">
         <li>
-            <div class="form-tit">Registration No.</div>
-            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
-        </li>
-    </ul>
-
-    <ul class="write-wrap mt-20">
-        <li>
             <div class="form-tit text-center">
                 Personal Information
             </div>
         </li>
         <li>
-            <div class="form-tit">User ID (Email)</div>
+            <div class="form-tit">Registration No.</div>
+            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">User ID (E-mail)</div>
             <div class="form-con">{{ $reg->user->uid ?? '' }}</div>
         </li>
         <li>
@@ -32,7 +29,7 @@
         </li>
         <li>
             <div class="form-tit">Cell Phone</div>
-            <div class="form-con">{{ $reg->user->mobile ?? '' }}</div>
+            <div class="form-con">+{{ $country_list[$reg->user->country ?? '']['code'] ?? '' }} {{ $reg->user->mobile ?? '' }}</div>
         </li>
         <li>
             <div class="form-tit">Special Dietary</div>
@@ -113,7 +110,7 @@
     </ul>
 
     <div class="price-box">
-        <strong class="tit text-orange">Total Amount : {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
+        <strong class="tit text-orange">Total Amount: {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
         <div class="price-info">
             <p>
                 <span>
@@ -170,9 +167,9 @@
                     <ul class="list-type list-type-bar text-skyblue">
                         <li>Cancellation can be made via e-mail and must be confirmed by the secretariat. </li>
                         <li>All bank charges for remittance fee must be paid by the registrant.</li>
-                        <li>All the valid refund will be processed within 16 days after the last day of the congress, and the cancellation charge shall be
+                        <!-- <li>All the valid refund will be processed within 16 days after the last day of the congress, and the cancellation charge shall be
                             deducted from the refund amount.
-                        </li>
+                        </li> -->
                     </ul>
                 </td>
             </tr>
@@ -215,7 +212,7 @@
         </li>
         <li>
             <div class="form-tit">Bank Name</div>
-            <div class="form-con">Hana Bank</div>
+            <div class="form-con">KEB  HANA BANK</div>
         </li>
         <li>
             <div class="form-tit">Account Beneficiary</div>
@@ -223,7 +220,7 @@
         </li>
         <li>
             <div class="form-tit">Account Number</div>
-            <div class="form-con">177-910024-44204</div>
+            <div class="form-con">253-890023-64138</div>
         </li>
         <li>
             <div class="form-tit">Swift Code</div>
@@ -231,7 +228,7 @@
         </li>
         <li>
             <div class="form-tit">Bank Address</div>
-            <div class="form-con">Boramae Academy Tower, 16, Boramae-ro 5-ga-gil, Dongjak-gu, Seoul</div>
+            <div class="form-con">04523) 35, EULJI-RO, Jung-GU, Seoul, South Korea</div>
         </li>
         @endif
         @if( ($reg->payment_method ?? '') == 'C')

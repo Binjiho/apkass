@@ -15,6 +15,7 @@ class RegistrationController extends Controller
         $this->registrationServices = (new RegistrationServices());
 
         view()->share([
+            'userConfig' => getConfig('user'),
             'registrationConfig' => config("site.registration") ?? [],
             'main_key' => 'M3',
         ]);

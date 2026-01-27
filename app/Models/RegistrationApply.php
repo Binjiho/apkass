@@ -70,6 +70,9 @@ class RegistrationApply extends Model
         
         $this->reception_accompany = $data->reception_accompany ?? 0;
         $this->dinner_accompany = $data->dinner_accompany ?? 0;
+        $this->special_diet1_accompany = $data->special_diet1_accompany ?? null;
+        $this->special_diet2_accompany = $data->special_diet2_accompany ?? null;
+        $this->special_diet3_accompany = $data->special_diet3_accompany ?? null;
 
         /* 첨부파일 업로드 or 삭제 */
         if ($data instanceof \Illuminate\Http\Request) { // $data 가 Request 객체일때만.
@@ -173,13 +176,13 @@ class RegistrationApply extends Model
         $unitText  = $config['price_unit'][$unit] ?? '';
         $price     = $config['price'][$unit][$category][$round] ?? 0;
 
-        return "{$categoryText} : {$unitText} " . number_format($price);
+        return "{$categoryText}: {$unitText} " . number_format($price);
     }
 
     private function formatResult($title, $result, $is_raw = false)
     {
         // $is_raw가 true면 결과만, false(기본값)면 "타이틀 : 결과" 리턴
-        return $is_raw ? $result : "{$title} : {$result}";
+        return $is_raw ? $result : "{$title}: {$result}";
     }
     public function getGolfYnText($is_raw = false)
     {
@@ -205,40 +208,55 @@ class RegistrationApply extends Model
         return $this->formatResult("Gala Dinner", $res, $is_raw);
     }
 
-// --- 동반인 관련 (대리님이 주신 라벨 명칭 그대로 유지) ---
+// --- 동반인 관련
 
     public function getGolfAccompanyText($is_raw = false)
     {
         $config = $this->getRegConfig();
         $cnt = (int)($this->golf_accompany ?? 0);
-        $res = ($cnt <= 0) ? "None" : "{$cnt} person - " . (($config['option_price'][$this->price_unit]['golf'][$this->round][$cnt] ?? 0) > 0 ? ($config['price_unit'][$this->price_unit] . ' ' . number_format($config['option_price'][$this->price_unit]['golf'][$this->round][$cnt])) : 'Free');
-        return $this->formatResult("Registration of Accompanying Person", $res, $is_raw);
+        $unit = ($cnt > 1) ? "people" : "person";
+        $res = ($cnt <= 0) ? "None" : "{$cnt } {$unit} - ".(($config['option_price'][$this->price_unit]['golf'][$this->round][$cnt] ?? 0) > 0 ? ($config['price_unit'][$this->price_unit].' '.number_format($config['option_price'][$this->price_unit]['golf'][$this->round][$cnt])) : 'Free');
+        return $this->formatResult("Accompanying Person - Golf Competition", $res, $is_raw);
     }
 
     public function getReceptionAccompanyText($is_raw = false)
     {
         $config = $this->getRegConfig();
         $cnt = (int)($this->reception_accompany ?? 0);
-        $res = ($cnt <= 0) ? "None" : "{$cnt} person - " . (($config['option_price'][$this->price_unit]['reception'][$this->round][$cnt] ?? 0) > 0 ? ($config['price_unit'][$this->price_unit] . ' ' . number_format($config['option_price'][$this->price_unit]['reception'][$this->round][$cnt])) : 'Free');
-        return $this->formatResult("Accompanying Person - Golf Competition", $res, $is_raw);
+        $unit = ($cnt > 1) ? "people" : "person";
+        $res = ($cnt <= 0) ? "None" : "{$cnt} {$unit} - ".(($config['option_price'][$this->price_unit]['reception'][$this->round][$cnt] ?? 0) > 0 ? ($config['price_unit'][$this->price_unit].' '.number_format($config['option_price'][$this->price_unit]['reception'][$this->round][$cnt])) : 'Free');
+        return $this->formatResult("Accompanying Person - Welcome Reception", $res, $is_raw);
     }
 
     public function getDinnerAccompanyText($is_raw = false)
     {
         $config = $this->getRegConfig();
         $cnt = (int)($this->dinner_accompany ?? 0);
-        $res = ($cnt <= 0) ? "None" : "{$cnt} person - " . (($config['option_price'][$this->price_unit]['dinner'][$this->round][$cnt] ?? 0) > 0 ? ($config['price_unit'][$this->price_unit] . ' ' . number_format($config['option_price'][$this->price_unit]['dinner'][$this->round][$cnt])) : 'Free');
-        return $this->formatResult("Accompanying Person - Welcome Reception", $res, $is_raw);
+        $unit = ($cnt > 1) ? "people" : "person";
+        $res = ($cnt <= 0) ? "None" : "{$cnt} {$unit} - ".(($config['option_price'][$this->price_unit]['dinner'][$this->round][$cnt] ?? 0) > 0 ? ($config['price_unit'][$this->price_unit].' '.number_format($config['option_price'][$this->price_unit]['dinner'][$this->round][$cnt])) : 'Free');
+        return $this->formatResult("Accompanying Person - Gala Dinner", $res, $is_raw);
     }
 
     public function getRegistrationAccompanyText($is_raw = false)
     {
         $config = $this->getRegConfig();
         $cnt = (int)($this->registration_accompany ?? 0);
-        $res = ($cnt <= 0) ? "None" : "{$cnt} person - " . (($config['option_price'][$this->price_unit]['registration'][$this->round][$cnt] ?? 0) > 0 ? ($config['price_unit'][$this->price_unit] . ' ' . number_format($config['option_price'][$this->price_unit]['registration'][$this->round][$cnt])) : 'Free');
-        return $this->formatResult("Accompanying Person - Gala Dinner", $res, $is_raw);
+        $unit = ($cnt > 1) ? "people" : "person";
+        $res = ($cnt <= 0) ? "None" : "{$cnt} {$unit} - ".(($config['option_price'][$this->price_unit]['registration'][$this->round][$cnt] ?? 0) > 0 ? ($config['price_unit'][$this->price_unit].' '.number_format($config['option_price'][$this->price_unit]['registration'][$this->round][$cnt])) : 'Free');
+        return $this->formatResult("Accompanying Person - Registration", $res, $is_raw);
     }
 
-
+    public function excelDownload1()
+    {
+        return url('common/fileDownload/only/reg_excel1/' . enCryptString($this->sid));
+    }
+    public function excelDownload2()
+    {
+        return url('common/fileDownload/only/reg_excel2/' . enCryptString($this->sid));
+    }
+    public function excelDownload3()
+    {
+        return url('common/fileDownload/only/reg_excel3/' . enCryptString($this->sid));
+    }
 
 }

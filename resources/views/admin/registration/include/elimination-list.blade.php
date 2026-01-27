@@ -57,7 +57,7 @@
             <tr data-sid="{{ $row->sid }}">
                 <td>{{ $row->seq }}</td>
                 <td>
-                    <a href="{{ route('member.modify', ['sid' => $row->sid]) }}" class="call-popup" data-width="900" data-height="1200" style="color: #5a5ad7;">
+                    <a href="{{ route('member.modify', ['sid' => $row->user_sid]) }}" class="call-popup" data-width="900" data-height="1200" style="color: #5a5ad7;">
                         S-{{ str_pad($row->user->sid ?? 1, 4, '0', STR_PAD_LEFT) }}
                     </a>
                 </td>

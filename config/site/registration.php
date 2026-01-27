@@ -4,7 +4,7 @@ return [
     'tf_file_max' => 1, // 파일 업로드 갯수
 
     'round' => [ // 등록 구분
-        '1' => 'Early',
+        '1' => 'Early Bird',
         '2' => 'Regular',
         '3' => 'On Site',
     ],
@@ -38,14 +38,14 @@ return [
 
     'category' => [
         'A' => 'DR. / MD (APKASS Member)',
-        'B' => 'DR. / MD (Non-Member)',
+        'B' => 'DR. / MD (Non-member)',
         'C' => 'Clinical & Research Fellow',
         'D' => 'Resident',
         'E' => 'Student',
         'F' => 'Nurse',
         'G' => 'Therapist',
-        'H' => 'Exhibitor',
-        'I' => 'Company',
+        'H' => 'Exhibitor / Company',
+//        'I' => 'Company',
     ],
 
     'special_diet' => [
@@ -54,9 +54,9 @@ return [
         'H' => 'Halal',
     ],
 
-    'golf_limit' => 30,
+    'golf_limit' => 100,
     'reception_limit' => 100,
-    'dinner_limit' => 100,
+    'dinner_limit' => 70,
 
     'option_price' => [
         // 국내
@@ -274,16 +274,16 @@ return [
                 '2' => 280000,
                 '3' => 350000,
             ],
-            'H' => [ // Exhibitor
+            'H' => [ // Exhibitor / Company
                 '1' => 150000,
                 '2' => 200000,
                 '3' => 250000,
             ],
-            'I' => [ // Company
-                '1' => 150000,
-                '2' => 200000,
-                '3' => 250000,
-            ],
+//            'I' => [ // Company
+//                '1' => 150000,
+//                '2' => 200000,
+//                '3' => 250000,
+//            ],
         ],
 
         // 국외
@@ -323,16 +323,16 @@ return [
                 '2' => 200,
                 '3' => 250,
             ],
-            'H' => [ // Exhibitor
+            'H' => [ // Exhibitor / Company
                 '1' => 100,
                 '2' => 140,
                 '3' => 180,
             ],
-            'I' => [ // Company
-                '1' => 100,
-                '2' => 140,
-                '3' => 180,
-            ],
+//            'I' => [ // Company
+//                '1' => 100,
+//                '2' => 140,
+//                '3' => 180,
+//            ],
         ],
 
     ],

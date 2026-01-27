@@ -19,6 +19,7 @@
             <col style="width: 6%;">
             <col style="width: 6%;">
             <col style="width: 6%;">
+            <col style="width: 6%;">
             <col style="width: 5%;">
         </colgroup>
 
@@ -40,6 +41,8 @@
             <th scope="col">최종 수정일</th>
             <th scope="col">초록메일<br>재발송</th>
             <th scope="col">Word</th>
+            <th scope="col">메모</th>
+
             <th scope="col">관리</th>
         </tr>
         </thead>
@@ -87,6 +90,11 @@
                         다운로드
                     </a>
                     @endif
+                </td>
+                <td>
+                    <a href="{{ route('abstract.memo', ['sid' => $row->sid]) }}" class="btn btn-small {{ empty($row->memo) ? 'color-type3' : 'color-type5' }} call-popup" data-name="registration-memo" data-width="600" data-height="470">
+                        메모
+                    </a>
                 </td>
 
                 <td>

@@ -5,18 +5,12 @@
         <img src="/assets/image/sub/img_register_preview.png" alt="">
         <p>Please make sure your information is correct.</p>
     </div>
-    <ul class="write-wrap">
-        <li>
-            <div class="form-tit">Registration No.</div>
-            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
-        </li>
-    </ul>
 
     <div class="note-wrap mt-20">
         <p class="title">Note</p>
         <ul class="list-type list-type-dot">
             <li>Please review your information if it is correctly entered. </li>
-            <li>If you wish to change the registration details after payment, please contact to secretariat. </li>
+            <li>If you wish to change the registration details after payment, please contact to secretariat(<a href="mailto:reg@apkass2026korea.org">reg@apkass2026korea.org</a>). </li>
         </ul>
     </div>
     <ul class="write-wrap">
@@ -26,7 +20,11 @@
             </div>
         </li>
         <li>
-            <div class="form-tit">User ID (Email)</div>
+            <div class="form-tit">Registration No.</div>
+            <div class="form-con">{{ $reg->reg_num ?? '' }}</div>
+        </li>
+        <li>
+            <div class="form-tit">User ID (E-mail)</div>
             <div class="form-con">{{ $reg->user->uid ?? '' }}</div>
         </li>
         <li>
@@ -121,43 +119,39 @@
             <div class="form-tit">Gala Dinner</div>
             <div class="form-con">{{ $reg->getDinnerAccompanyText(true) ?? '' }}</div>
         </li>
+        @if(!empty($reg->special_diet1_accompany))
+        <li>
+            <div class="form-tit">Special Dietary <br>Accompanying Person #1</div>
+            <div class="form-con">{{ $registrationConfig['special_diet'][$reg->special_diet1_accompany ?? ''] ?? '' }}</div>
+        </li>
+        @endif
+        @if(!empty($reg->special_diet2_accompany))
+        <li>
+            <div class="form-tit">Special Dietary <br>Accompanying Person #2</div>
+            <div class="form-con">{{ $registrationConfig['special_diet'][$reg->special_diet2_accompany ?? ''] ?? '' }}</div>
+        </li>
+        @endif
+        @if(!empty($reg->special_diet3_accompany))
+        <li>
+            <div class="form-tit">Special Dietary <br>Accompanying Person #3</div>
+            <div class="form-con">{{ $registrationConfig['special_diet'][$reg->special_diet3_accompany ?? ''] ?? '' }}</div>
+        </li>
+        @endif
     </ul>
 
-    <div class="price-box">
-        <strong class="tit text-orange">Total Amount : {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
+    <div class="price-box text-left">
+        <strong class="tit text-orange">Total Amount: {{ $registrationConfig['price_unit'][$price_unit] }} {{ number_format($reg->tot_price) }}</strong>
         <div class="price-info">
-            <p>
-                <span>
-                    {{ $reg->getCategoryText() ?? '' }}
-                </span>
-                <span>
-                    {{ $reg->getGolfYnText() ?? '' }}
-                </span>
-            </p>
-            <p>
-                <span>
-                    {{ $reg->getReceptionYnText() ?? '' }}
-                </span>
-                <span>
-                    {{ $reg->getDinnerYnText() ?? '' }}
-                </span>
-            </p>
-            <p>
-                <span>
-                    {{ $reg->getRegistrationAccompanyText() ?? '' }}
-                </span>
-                <span>
-                    {{ $reg->getGolfAccompanyText() ?? '' }}
-                </span>
-            </p>
-            <p>
-                <span>
-                    {{ $reg->getReceptionAccompanyText() ?? '' }}
-                </span>
-                <span>
-                    {{ $reg->getDinnerAccompanyText() ?? '' }}
-                </span>
-            </p>
+            <ul class="list-type list-type-dot">
+                <li id="category_text">{{ !empty($reg->sid) ? $reg->getCategoryText() ?? '' : '' }}</li>
+                <li id="golf_yn_text">{{ !empty($reg->sid) ? $reg->getGolfYnText() ?? '' : '' }}</li>
+                <li id="reception_yn_text"> {{ !empty($reg->sid) ? $reg->getReceptionYnText() ?? '' : '' }}</li>
+                <li id="dinner_yn_text">{{ !empty($reg->sid) ? $reg->getDinnerYnText() ?? '' : '' }}</li>
+                <li id="registration_accompany_text"> {{ !empty($reg->sid) ? $reg->getRegistrationAccompanyText() ?? '' : '' }}</li>
+                <li id="golf_accompany_text">{{ !empty($reg->sid) ? $reg->getGolfAccompanyText() ?? '' : '' }}</li>
+                <li id="reception_accompany_text">{{ !empty($reg->sid) ? $reg->getReceptionAccompanyText() ?? '' : '' }}</li>
+                <li id="dinner_accompany_text">{{ !empty($reg->sid) ? $reg->getDinnerAccompanyText() ?? '' : '' }}</li>
+            </ul>
         </div>
     </div>
 
@@ -179,11 +173,10 @@
                 <th rowspan="3">Cancellation Policy</th>
                 <td colspan="2" class="text-left">
                     <ul class="list-type list-type-bar text-skyblue">
-                        <li>Cancellation can be made via e-mail and must be confirmed by the secretariat. </li>
-                        <li>All bank charges for remittance fee must be paid by the registrant.</li>
-                        <li>All the valid refund will be processed within 16 days after the last day of the congress, and the cancellation charge shall be
-                            deducted from the refund amount.
-                        </li>
+                        <li>Cancellation requests must be sent via e-mail (<a href="mailto:reg@apkass2026korea.org" class="text-skyblue">reg@apkass2026korea.org</a>) and must be confirmed by the Secretariat.</li>
+						<li>Please include your registration account details in the request.</li>
+						<li>The refund process may take up to 7 days to complete.</li>
+						<li>All bank charges incurred during the refund process must be borne by the registrant.</li>
                     </ul>
                 </td>
             </tr>
@@ -196,7 +189,7 @@
                 <td class="text-left">No Refund</td>
             </tr>
             <tr>
-                <td colspan="3">
+                 <td colspan="3" style="background-color:#FFF7E9;">
                     <div class="checkbox-wrap cst text-center">
                         <label class="checkbox-group"><input type="checkbox" name="agree" id="agree" value="Y" {{ ($reg->agree ?? '')=='Y' ? 'checked' : '' }}>I fully understand and agree with the cancellation and refund policy</label>
                     </div>
@@ -208,7 +201,7 @@
 
     <ul class="write-wrap mt-20">
         <li>
-            <div class="form-tit text-center">
+            <div class="form-tit text-center text-navy">
                 Select Payment Method
             </div>
         </li>
@@ -238,7 +231,7 @@
         </li>
         <li class="bank_li" style="{{ ($reg->payment_method ?? '') == 'B' ? '' : 'display:none;' }}">
             <div class="form-tit">Bank Name</div>
-            <div class="form-con">Hana Bank</div>
+            <div class="form-con">KEB  HANA BANK</div>
         </li>
         <li class="bank_li" style="{{ ($reg->payment_method ?? '') == 'B' ? '' : 'display:none;' }}">
             <div class="form-tit">Account Beneficiary</div>
@@ -246,7 +239,7 @@
         </li>
         <li class="bank_li" style="{{ ($reg->payment_method ?? '') == 'B' ? '' : 'display:none;' }}">
             <div class="form-tit">Account Number</div>
-            <div class="form-con">177-910024-44204</div>
+            <div class="form-con">253-890023-64138</div>
         </li>
         <li class="bank_li" style="{{ ($reg->payment_method ?? '') == 'B' ? '' : 'display:none;' }}">
             <div class="form-tit">Swift Code</div>
@@ -254,7 +247,7 @@
         </li>
         <li class="bank_li" style="{{ ($reg->payment_method ?? '') == 'B' ? '' : 'display:none;' }}">
             <div class="form-tit">Bank Address</div>
-            <div class="form-con">Boramae Academy Tower, 16, Boramae-ro 5-ga-gil, Dongjak-gu, Seoul</div>
+            <div class="form-con">04523) 35, EULJI-RO, Jung-GU, Seoul, South Korea</div>
         </li>
         <li class="card_li" style="{{ ($reg->payment_method ?? '') == 'C' ? '' : 'display:none;' }}">
             <div class="form-con">

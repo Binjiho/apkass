@@ -148,81 +148,81 @@ class InnoPayServices extends AppServices
     }
 
     // 거래요청 등록
-    public function transactionRegistration($payType, $sid)
-    {
-        switch ($payType) {
-            case 'FEE':
-                $goodsName = '회비 납부';
-                $amount = Fee::whereIn('sid', $sid)->sum('price');
-
-                $sid = implode(',', $sid); // 가맹점 필드에 보내려면 String 타입이여야함 회비 sid 값은 배열이라 잘라서 보냄
-                break;
-            case 'REG': //학술대회 사전등록
-                $goodsName = '학술대회 사전등록';
-                $reg = Registration::findOrFail($sid);
-                $amount = $reg->amount;
-                break;
-
-            default:
-                return [
-                    'status' => 'fail',
-                    'msg' => '유효하지 않은 거래 요청입니다.',
-                ];
-
-        }
-
-        $orderInfo = [
-            'goodsName' => $goodsName, // 상품명
-
-//            'customerInfo' => [ // 고객정보 필수 아님
-//                'customerId' => '고객 ID',
-//                'customerName' => '고객명',
-//                'customerMail' => '고객 Email',
-//                'customerContactNo' => '고객 연락처(숫자만 허용)',
-//                'customerAddr' => '고객 주소',
+//    public function transactionRegistration($payType, $sid)
+//    {
+//        switch ($payType) {
+//            case 'FEE':
+//                $goodsName = '회비 납부';
+//                $amount = Fee::whereIn('sid', $sid)->sum('price');
+//
+//                $sid = implode(',', $sid); // 가맹점 필드에 보내려면 String 타입이여야함 회비 sid 값은 배열이라 잘라서 보냄
+//                break;
+//            case 'REG': //학술대회 사전등록
+//                $goodsName = '학술대회 사전등록';
+//                $reg = Registration::findOrFail($sid);
+//                $amount = $reg->amount;
+//                break;
+//
+//            default:
+//                return [
+//                    'status' => 'fail',
+//                    'msg' => '유효하지 않은 거래 요청입니다.',
+//                ];
+//
+//        }
+//
+//        $orderInfo = [
+//            'goodsName' => $goodsName, // 상품명
+//
+////            'customerInfo' => [ // 고객정보 필수 아님
+////                'customerId' => '고객 ID',
+////                'customerName' => '고객명',
+////                'customerMail' => '고객 Email',
+////                'customerContactNo' => '고객 연락처(숫자만 허용)',
+////                'customerAddr' => '고객 주소',
+////            ],
+//        ];
+//
+//        $response = Http::post("{$this->url}/api/ep9/trades/webpay", [
+//            'mallId' => $this->mid,
+//            'shopOrderNo' => $this->makeOrderNo($payType),
+//            'amount' => $amount,
+//            'payMethodTypeCode' => '11', // 신용카드
+//            'currency' => '00', // 원화
+//            'returnUrl' => url("api/easyPay/{$payType}/result"),
+//            'deviceTypeCode' => (isMobile() ? 'mobile' : 'pc'),
+//            'clientTypeCode' => '00', // 고정값
+//            'langFlag' => 'KOR', // KOR: 한국어, ENG:영어, JPN:일본어, CHN:중국어
+//
+//            'orderInfo' => $orderInfo,
+//
+//            'shopValueInfo' => [ // 가맹점 필드: String 타입
+//                'value1' => $sid,
+////                'value2' => '',
+////                'value3' => '',
+////                'value4' => '',
+////                'value5' => '',
+////                'value6' => '',
+////                'value7' => '',
 //            ],
-        ];
-
-        $response = Http::post("{$this->url}/api/ep9/trades/webpay", [
-            'mallId' => $this->mid,
-            'shopOrderNo' => $this->makeOrderNo($payType),
-            'amount' => $amount,
-            'payMethodTypeCode' => '11', // 신용카드
-            'currency' => '00', // 원화
-            'returnUrl' => url("api/easyPay/{$payType}/result"),
-            'deviceTypeCode' => (isMobile() ? 'mobile' : 'pc'),
-            'clientTypeCode' => '00', // 고정값
-            'langFlag' => 'KOR', // KOR: 한국어, ENG:영어, JPN:일본어, CHN:중국어
-
-            'orderInfo' => $orderInfo,
-
-            'shopValueInfo' => [ // 가맹점 필드: String 타입
-                'value1' => $sid,
-//                'value2' => '',
-//                'value3' => '',
-//                'value4' => '',
-//                'value5' => '',
-//                'value6' => '',
-//                'value7' => '',
-            ],
-        ]);
-
-        $data = $response->json();
-
-//        dd($data);
-
-        if (!$response->successful() || $data['resCd'] != '0000') {
-            return [
-                'status' => 'fail',
-                'msg' => ($data['resMsg'] ?? 'ERROR'),
-            ];
-        }
-
-        return [
-            'status' => 'suc',
-            'url' => $data['authPageUrl'],
-        ];
-    }
+//        ]);
+//
+//        $data = $response->json();
+//
+////        dd($data);
+//
+//        if (!$response->successful() || $data['resCd'] != '0000') {
+//            return [
+//                'status' => 'fail',
+//                'msg' => ($data['resMsg'] ?? 'ERROR'),
+//            ];
+//        }
+//
+//        return [
+//            'status' => 'suc',
+//            'url' => $data['authPageUrl'],
+//        ];
+//    }
 
     // 주문번호 생성
     private function makeOrderNo($payType)
